@@ -1995,7 +1995,7 @@ Make sure to:
 6. Structure it properly for {request.duration} duration
 """
         
-        generated_script = await chat.send_message(script_message)
+        generated_script = await chat.send_message(UserMessage(text=script_message))
         
         # Store in database
         script_data = ScriptResponse(
