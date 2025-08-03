@@ -1960,6 +1960,61 @@ async def get_scripts():
         logger.error(f"Error fetching scripts: {str(e)}")
         raise HTTPException(status_code=500, detail=f"Error fetching scripts: {str(e)}")
 
+@api_router.post("/generate-script", response_model=ScriptResponse)
+async def generate_script(request: ScriptRequest):
+    """Basic script generation endpoint for frontend compatibility"""
+    try:
+        # Create a chat instance
+        chat = LlmChat(
+            model_name="gemini-2.0-flash",
+            api_key=GEMINI_API_KEY,
+            system_prompt="""
+You are a professional video script writer specialized in creating engaging, well-structured scripts for various video types and durations. 
+
+Your scripts should:
+- Have a clear hook to grab attention in the first few seconds
+- Include engaging storytelling elements
+- Be formatted with proper scene descriptions in brackets [like this]
+- Include speaker directions in parentheses (like this)
+- Use emphasis keywords for important points
+- Include engagement questions to maintain viewer interest
+- Have a strong call to action at the end
+
+Format your scripts to be ready for video production with clear visual cues and pacing guidance.
+"""
+        )
+        
+        # Generate the script
+        script_message = f"""
+Create a {request.video_type} video script for {request.duration} duration about: {request.prompt}
+
+Make sure to:
+1. Start with an attention-grabbing hook
+2. Include visual scene descriptions in brackets
+3. Add engagement questions throughout
+4. End with a strong call to action
+5. Keep the tone appropriate for the {request.video_type} video type
+6. Structure it properly for {request.duration} duration
+"""
+        
+        generated_script = await chat.send_message(script_message)
+        
+        # Store in database
+        script_data = ScriptResponse(
+            original_prompt=request.prompt,
+            generated_script=generated_script,
+            video_type=request.video_type or "general",
+            duration=request.duration or "short"
+        )
+        
+        await db.scripts.insert_one(script_data.dict())
+        
+        return script_data
+        
+    except Exception as e:
+        logger.error(f"Error generating basic script: {str(e)}")
+        raise HTTPException(status_code=500, detail=f"Error generating script: {str(e)}")
+
 @api_router.post("/enhance-image-prompts")
 async def enhance_image_prompts(request: dict):
     """
