@@ -23,7 +23,7 @@ test_script = '''
 **[TRANSITION:]** Fade to black.
 '''
 
-backend_url = "https://de22dc7e-c52e-4c5b-9703-037e2acf8b06.preview.emergentagent.com/api"
+backend_url = "https://88527352-36aa-4cc9-9843-d07c4aa166dd.preview.emergentagent.com/api"
 
 print("Testing duplicate line fix...")
 print("=" * 50)
