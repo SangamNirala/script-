@@ -1966,10 +1966,9 @@ async def generate_script(request: ScriptRequest):
     try:
         # Create a chat instance
         chat = LlmChat(
-            model_name="gemini-2.0-flash",
             api_key=GEMINI_API_KEY,
-            system_prompt="""
-You are a professional video script writer specialized in creating engaging, well-structured scripts for various video types and durations. 
+            session_id=f"script-basic-{str(uuid.uuid4())[:8]}",
+            system_message="""You are a professional video script writer specialized in creating engaging, well-structured scripts for various video types and durations. 
 
 Your scripts should:
 - Have a clear hook to grab attention in the first few seconds
@@ -1980,9 +1979,8 @@ Your scripts should:
 - Include engagement questions to maintain viewer interest
 - Have a strong call to action at the end
 
-Format your scripts to be ready for video production with clear visual cues and pacing guidance.
-"""
-        )
+Format your scripts to be ready for video production with clear visual cues and pacing guidance."""
+        ).with_model("gemini", "gemini-2.0-flash")
         
         # Generate the script
         script_message = f"""
