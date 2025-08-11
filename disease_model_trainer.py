@@ -160,7 +160,7 @@ class DiseaseModelTrainer:
         if imbalance_ratio > 5:
             logger.warning("High class imbalance detected! Consider using class weights.")
     
-    def get_baseline_model_params(self) -> Dict:
+    def get_baseline_model_params(self, enable_early_stopping=True) -> Dict:
         """Get baseline XGBoost parameters optimized for medical data"""
         n_classes = len(self.disease_names)
         n_samples = self.X_train.shape[0]
@@ -196,10 +196,11 @@ class DiseaseModelTrainer:
             'random_state': 42,
             'n_jobs': -1,
             'verbosity': 1,
-            
-            # Early stopping
-            'early_stopping_rounds': 50,
         }
+        
+        # Only add early stopping if enabled (not compatible with cross-validation)
+        if enable_early_stopping:
+            baseline_params['early_stopping_rounds'] = 50
         
         logger.info(f"Baseline model parameters configured for {n_classes} classes")
         return baseline_params
