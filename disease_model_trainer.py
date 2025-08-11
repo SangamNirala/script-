@@ -240,7 +240,7 @@ class DiseaseModelTrainer:
         logger.info("=== Training Baseline Model ===")
         start_time = time.time()
         
-        baseline_params = self.get_baseline_model_params()
+        baseline_params = self.get_baseline_model_params(enable_early_stopping=True)
         
         # Create model
         baseline_model = xgb.XGBClassifier(**baseline_params)
