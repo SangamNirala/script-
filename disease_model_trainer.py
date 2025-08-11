@@ -280,8 +280,8 @@ class DiseaseModelTrainer:
         
         start_time = time.time()
         
-        # Get base parameters
-        base_params = self.get_baseline_model_params()
+        # Get base parameters WITHOUT early stopping (incompatible with CV)
+        base_params = self.get_baseline_model_params(enable_early_stopping=False)
         base_model = xgb.XGBClassifier(**base_params)
         
         # Get search space
