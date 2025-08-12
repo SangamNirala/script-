@@ -282,7 +282,7 @@ class DiseaseModelTrainer:
         
         return baseline_model
     
-    def perform_hyperparameter_tuning(self, search_method='randomized', n_iter=100, cv_folds=5) -> xgb.XGBClassifier:
+    def perform_hyperparameter_tuning(self, search_method='randomized', n_iter=100, cv_folds=5, light_mode=False) -> xgb.XGBClassifier:
         """Perform comprehensive hyperparameter tuning"""
         logger.info(f"=== Starting {search_method.title()} Hyperparameter Search ===")
         logger.info(f"Cross-validation: {cv_folds}-fold")
