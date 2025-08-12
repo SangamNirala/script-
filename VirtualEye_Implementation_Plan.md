@@ -126,9 +126,9 @@
    - Handle occlusions and re-identification
 
 #### Deliverables
-- ✅ Person detection system
-- ✅ Movement tracking algorithm
-- ✅ Basic drowning behavior detection
+- Person detection system
+- Movement tracking algorithm
+- Basic drowning behavior detection
 
 #### Testing Criteria
 - [ ] Accurate person detection in pool videos
