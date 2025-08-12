@@ -140,7 +140,7 @@ const DiseasePrediction = () => {
             <CardContent className="pt-6">
               <div className="flex flex-col sm:flex-row gap-3">
                 <Button 
-                  onClick={analyzeSym0ptoms}
+                  onClick={analyzeSymptoms}
                   disabled={selectedSymptoms.length === 0 || isLoading}
                   className="flex-1"
                   size="lg"
