@@ -539,7 +539,7 @@
 
 ---
 
-## 💡 Innovation Highlights
+## Innovation Highlights
 
 ### Unique Features
 1. **Comprehensive Training Platform:** Complete end-to-end training workflow
