@@ -556,7 +556,7 @@
 
 ---
 
-## 📞 Support & Maintenance
+## Support & Maintenance
 
 ### System Requirements
 - **Hardware:** GPU-enabled processing recommended
