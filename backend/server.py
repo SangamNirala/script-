@@ -82,6 +82,171 @@ class SymptomsResponse(BaseModel):
     symptoms: List[str]
     total_count: int
 
+# Model Loading Functions
+@lru_cache(maxsize=1)
+def load_disease_model():
+    """Load the trained disease prediction model and related components"""
+    global disease_model, symptom_names, disease_names, label_encoder, model_metadata
+    
+    try:
+        # Load model
+        logger.info(f"Loading model from: {MODEL_PATH}")
+        disease_model = joblib.load(MODEL_PATH)
+        
+        # Load symptom names
+        logger.info(f"Loading symptom names from: {SYMPTOM_NAMES_PATH}")
+        with open(SYMPTOM_NAMES_PATH, 'rb') as f:
+            symptom_names = pickle.load(f)
+        
+        # Load disease names
+        logger.info(f"Loading disease names from: {DISEASE_NAMES_PATH}")
+        with open(DISEASE_NAMES_PATH, 'rb') as f:
+            disease_names = pickle.load(f)
+        
+        # Load label encoder
+        logger.info(f"Loading label encoder from: {LABEL_ENCODER_PATH}")
+        with open(LABEL_ENCODER_PATH, 'rb') as f:
+            label_encoder = pickle.load(f)
+        
+        # Load model metadata
+        logger.info(f"Loading model metadata from: {MODEL_METADATA_PATH}")
+        with open(MODEL_METADATA_PATH, 'r') as f:
+            model_metadata = json.load(f)
+        
+        logger.info("All model components loaded successfully!")
+        return True
+        
+    except Exception as e:
+        logger.error(f"Error loading model components: {str(e)}")
+        return False
+
+def get_confidence_level(probability: float) -> str:
+    """Determine confidence level based on probability"""
+    if probability >= 0.8:
+        return "High"
+    elif probability >= 0.6:
+        return "Medium"
+    elif probability >= 0.4:
+        return "Low"
+    else:
+        return "Very Low"
+
+def create_symptom_vector(input_symptoms: List[str]) -> np.ndarray:
+    """Convert input symptoms to binary feature vector"""
+    if symptom_names is None:
+        raise HTTPException(status_code=500, detail="Model not loaded")
+    
+    # Create binary vector
+    symptom_vector = np.zeros(len(symptom_names))
+    
+    # Set 1 for symptoms that are present
+    for symptom in input_symptoms:
+        if symptom in symptom_names:
+            symptom_index = list(symptom_names).index(symptom)
+            symptom_vector[symptom_index] = 1
+        else:
+            logger.warning(f"Unknown symptom: {symptom}")
+    
+    return symptom_vector.reshape(1, -1)
+
+# Disease Prediction API Endpoints
+@api_router.post("/predict", response_model=PredictionResponse)
+async def predict_disease(input_data: SymptomInput):
+    """Predict diseases based on input symptoms"""
+    import time
+    start_time = time.time()
+    
+    try:
+        # Ensure model is loaded
+        if disease_model is None:
+            load_success = load_disease_model()
+            if not load_success:
+                raise HTTPException(status_code=500, detail="Failed to load disease prediction model")
+        
+        # Validate input
+        if not input_data.symptoms:
+            raise HTTPException(status_code=400, detail="No symptoms provided")
+        
+        # Create symptom vector
+        symptom_vector = create_symptom_vector(input_data.symptoms)
+        
+        # Get predictions with probabilities
+        probabilities = disease_model.predict_proba(symptom_vector)[0]
+        
+        # Get top 5 predictions
+        top_indices = np.argsort(probabilities)[-5:][::-1]
+        
+        predictions = []
+        for idx in top_indices:
+            disease_name = disease_names[idx]
+            probability = float(probabilities[idx])
+            confidence = get_confidence_level(probability)
+            
+            predictions.append(PredictionResult(
+                disease=disease_name,
+                probability=round(probability, 4),
+                confidence_level=confidence
+            ))
+        
+        processing_time = (time.time() - start_time) * 1000  # Convert to milliseconds
+        
+        return PredictionResponse(
+            predictions=predictions,
+            total_symptoms_provided=len(input_data.symptoms),
+            processing_time_ms=round(processing_time, 2)
+        )
+        
+    except Exception as e:
+        logger.error(f"Error in disease prediction: {str(e)}")
+        raise HTTPException(status_code=500, detail=f"Prediction failed: {str(e)}")
+
+@api_router.get("/symptoms", response_model=SymptomsResponse)
+async def get_all_symptoms():
+    """Get all available symptoms for disease prediction"""
+    try:
+        # Ensure model is loaded
+        if symptom_names is None:
+            load_success = load_disease_model()
+            if not load_success:
+                raise HTTPException(status_code=500, detail="Failed to load model components")
+        
+        return SymptomsResponse(
+            symptoms=sorted(list(symptom_names)),
+            total_count=len(symptom_names)
+        )
+        
+    except Exception as e:
+        logger.error(f"Error fetching symptoms: {str(e)}")
+        raise HTTPException(status_code=500, detail=f"Failed to fetch symptoms: {str(e)}")
+
+@api_router.get("/model-info", response_model=ModelInfo)
+async def get_model_info():
+    """Get model performance metrics and information"""
+    try:
+        # Ensure model is loaded
+        if model_metadata is None:
+            load_success = load_disease_model()
+            if not load_success:
+                raise HTTPException(status_code=500, detail="Failed to load model metadata")
+        
+        # Get model file size
+        model_size_bytes = MODEL_PATH.stat().st_size
+        model_size_mb = model_size_bytes / (1024 * 1024)
+        
+        return ModelInfo(
+            model_type="XGBoost Classifier",
+            accuracy=1.0,  # From training results - 100% accuracy
+            f1_score=1.0,  # From training results - 100% F1 score
+            training_date=model_metadata.get("training_date", "Unknown"),
+            total_features=model_metadata.get("n_features", 131),
+            total_diseases=model_metadata.get("n_classes", 41),
+            model_size_mb=round(model_size_mb, 2)
+        )
+        
+    except Exception as e:
+        logger.error(f"Error fetching model info: {str(e)}")
+        raise HTTPException(status_code=500, detail=f"Failed to fetch model info: {str(e)}")
+
 # Add your routes to the router instead of directly to app
 @api_router.get("/")
 async def root():
