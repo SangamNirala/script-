@@ -85,7 +85,7 @@
 
 ---
 
-### **Phase 2: Computer Vision Core** ⏱️ *60 minutes*
+### **Phase 2: Computer Vision Core** *60 minutes*
 
 #### Objectives
 - Implement core drowning detection algorithms
