@@ -1,0 +1,8 @@
+{
+  "model_path": "/app/models/disease_prediction_model_20250812_002307/model.joblib",
+  "xgb_model_path": "/app/models/disease_prediction_model_20250812_002307/model.xgb",
+  "symptom_names_path": "/app/models/disease_prediction_model_20250812_002307/symptom_names.pkl",
+  "disease_names_path": "/app/models/disease_prediction_model_20250812_002307/disease_names.pkl",
+  "label_encoder_path": "/app/models/disease_prediction_model_20250812_002307/label_encoder.pkl",
+  "metadata_path": "/app/models/disease_prediction_model_20250812_002307/metadata.json"
+}

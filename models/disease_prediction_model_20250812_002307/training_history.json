@@ -1,0 +1,113 @@
+{
+  "baseline": {
+    "train_accuracy": 1.0,
+    "val_accuracy": 1.0,
+    "training_time": 2.0220344066619873,
+    "best_iteration": 16
+  },
+  "hyperparameter_tuning": {
+    "method": "randomized",
+    "best_score": 1.0,
+    "best_params": {
+      "subsample": 1.0,
+      "reg_lambda": 1.0,
+      "reg_alpha": 0.5,
+      "n_estimators": 200,
+      "min_child_weight": 3,
+      "max_depth": 4,
+      "learning_rate": 0.1,
+      "gamma": 0,
+      "colsample_bytree": 0.8
+    },
+    "search_time": 894.2738392353058,
+    "cv_folds": 5,
+    "n_iter": 50
+  },
+  "cross_validation": {
+    "cv_folds": 5,
+    "cv_time": 19.34075093269348,
+    "metrics": {
+      "accuracy": {
+        "test_mean": 1.0,
+        "test_std": 0.0,
+        "test_min": 1.0,
+        "test_max": 1.0,
+        "train_mean": 1.0,
+        "train_std": 0.0,
+        "overfitting": 0.0
+      },
+      "balanced_accuracy": {
+        "test_mean": 1.0,
+        "test_std": 0.0,
+        "test_min": 1.0,
+        "test_max": 1.0,
+        "train_mean": 1.0,
+        "train_std": 0.0,
+        "overfitting": 0.0
+      },
+      "precision_macro": {
+        "test_mean": 1.0,
+        "test_std": 0.0,
+        "test_min": 1.0,
+        "test_max": 1.0,
+        "train_mean": 1.0,
+        "train_std": 0.0,
+        "overfitting": 0.0
+      },
+      "recall_macro": {
+        "test_mean": 1.0,
+        "test_std": 0.0,
+        "test_min": 1.0,
+        "test_max": 1.0,
+        "train_mean": 1.0,
+        "train_std": 0.0,
+        "overfitting": 0.0
+      },
+      "f1_macro": {
+        "test_mean": 1.0,
+        "test_std": 0.0,
+        "test_min": 1.0,
+        "test_max": 1.0,
+        "train_mean": 1.0,
+        "train_std": 0.0,
+        "overfitting": 0.0
+      },
+      "f1_weighted": {
+        "test_mean": 1.0,
+        "test_std": 0.0,
+        "test_min": 1.0,
+        "test_max": 1.0,
+        "train_mean": 1.0,
+        "train_std": 0.0,
+        "overfitting": 0.0
+      },
+      "roc_auc_ovr": {
+        "test_mean": 1.0,
+        "test_std": 0.0,
+        "test_min": 1.0,
+        "test_max": 1.0,
+        "train_mean": 1.0,
+        "train_std": 0.0,
+        "overfitting": 0.0
+      }
+    },
+    "raw_results": {
+      "fit_time": "[3.65484142 3.65749264 3.62634993 3.62747169 3.63200212]",
+      "score_time": "[0.07940078 0.06294394 0.06429529 0.06437588 0.06204867]",
+      "test_accuracy": "[1. 1. 1. 1. 1.]",
+      "train_accuracy": "[1. 1. 1. 1. 1.]",
+      "test_balanced_accuracy": "[1. 1. 1. 1. 1.]",
+      "train_balanced_accuracy": "[1. 1. 1. 1. 1.]",
+      "test_precision_macro": "[1. 1. 1. 1. 1.]",
+      "train_precision_macro": "[1. 1. 1. 1. 1.]",
+      "test_recall_macro": "[1. 1. 1. 1. 1.]",
+      "train_recall_macro": "[1. 1. 1. 1. 1.]",
+      "test_f1_macro": "[1. 1. 1. 1. 1.]",
+      "train_f1_macro": "[1. 1. 1. 1. 1.]",
+      "test_f1_weighted": "[1. 1. 1. 1. 1.]",
+      "train_f1_weighted": "[1. 1. 1. 1. 1.]",
+      "test_roc_auc_ovr": "[1. 1. 1. 1. 1.]",
+      "train_roc_auc_ovr": "[1. 1. 1. 1. 1.]"
+    }
+  }
+}
