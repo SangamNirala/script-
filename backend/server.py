@@ -19,6 +19,21 @@ from functools import lru_cache
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
 
+# Model paths - adjusted to look in parent directory where model files are located
+MODEL_DIR = ROOT_DIR.parent
+MODEL_PATH = MODEL_DIR / "trained_disease_model.joblib"
+SYMPTOM_NAMES_PATH = MODEL_DIR / "trained_symptom_names.pkl"
+DISEASE_NAMES_PATH = MODEL_DIR / "trained_disease_names.pkl"
+LABEL_ENCODER_PATH = MODEL_DIR / "trained_label_encoder.pkl"
+MODEL_METADATA_PATH = MODEL_DIR / "trained_model_metadata.json"
+
+# Global variables for model components
+disease_model = None
+symptom_names = None
+disease_names = None
+label_encoder = None
+model_metadata = None
+
 # MongoDB connection
 mongo_url = os.environ['MONGO_URL']
 client = AsyncIOMotorClient(mongo_url)
