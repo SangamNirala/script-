@@ -255,7 +255,7 @@
 
 ---
 
-### **Phase 5: Model Training Pipeline** ⏱️ **2 hours** 🎯
+### **Phase 5: Model Training Pipeline** **2 hours**
 *Part 2 of Required 3-4 Hour Training Component*
 
 #### Objectives
