@@ -294,7 +294,7 @@ class DiseaseModelTrainer:
         base_model = xgb.XGBClassifier(**base_params)
         
         # Get search space
-        param_grid = self.define_hyperparameter_search_space()
+        param_grid = self.define_hyperparameter_search_space(light_mode=light_mode)
         
         # Configure cross-validation
         cv_strategy = StratifiedKFold(
