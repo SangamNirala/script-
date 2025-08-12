@@ -3,7 +3,7 @@
 
 ---
 
-### 📊 Project Overview
+### Project Overview
 
 **Project Name:** VirtualEye - Life Guard for Swimming Pools  
 **Purpose:** Real-time drowning detection using computer vision and AI  
