@@ -205,33 +205,42 @@ class DiseaseModelTrainer:
         logger.info(f"Baseline model parameters configured for {n_classes} classes")
         return baseline_params
     
-    def define_hyperparameter_search_space(self) -> Dict:
+    def define_hyperparameter_search_space(self, light_mode=False) -> Dict:
         """Define comprehensive hyperparameter search space"""
-        param_grid = {
-            # Learning rate - crucial for convergence
-            'learning_rate': [0.01, 0.05, 0.1, 0.15, 0.2],
-            
-            # Tree structure - controls model complexity
-            'max_depth': [4, 5, 6, 7, 8, 9],
-            'min_child_weight': [1, 2, 3, 4, 5],
-            
-            # Sampling - prevents overfitting
-            'subsample': [0.6, 0.7, 0.8, 0.9, 1.0],
-            'colsample_bytree': [0.6, 0.7, 0.8, 0.9, 1.0],
-            'colsample_bylevel': [0.6, 0.7, 0.8, 0.9, 1.0],
-            
-            # Regularization - prevents overfitting
-            'reg_alpha': [0, 0.01, 0.1, 0.5, 1.0],
-            'reg_lambda': [0.1, 0.5, 1.0, 2.0, 5.0],
-            'gamma': [0, 0.01, 0.1, 0.5, 1.0],
-            
-            # Number of estimators
-            'n_estimators': [200, 300, 500, 700, 1000],
-        }
+        if light_mode:
+            # Lighter search space for faster training
+            param_grid = {
+                'learning_rate': [0.05, 0.1, 0.15],
+                'max_depth': [4, 6, 8],
+                'min_child_weight': [1, 3, 5],
+                'subsample': [0.8, 0.9, 1.0],
+                'colsample_bytree': [0.8, 0.9, 1.0],
+                'reg_alpha': [0, 0.1, 0.5],
+                'reg_lambda': [0.5, 1.0, 2.0],
+                'gamma': [0, 0.1, 0.5],
+                'n_estimators': [100, 200, 300],  # Reduced max
+            }
+        else:
+            # Full search space
+            param_grid = {
+                'learning_rate': [0.01, 0.05, 0.1, 0.15, 0.2],
+                'max_depth': [4, 5, 6, 7, 8, 9],
+                'min_child_weight': [1, 2, 3, 4, 5],
+                'subsample': [0.6, 0.7, 0.8, 0.9, 1.0],
+                'colsample_bytree': [0.6, 0.7, 0.8, 0.9, 1.0],
+                'colsample_bylevel': [0.6, 0.7, 0.8, 0.9, 1.0],
+                'reg_alpha': [0, 0.01, 0.1, 0.5, 1.0],
+                'reg_lambda': [0.1, 0.5, 1.0, 2.0, 5.0],
+                'gamma': [0, 0.01, 0.1, 0.5, 1.0],
+                'n_estimators': [200, 300, 500, 700, 1000],
+            }
         
         # Calculate total combinations
-        total_combinations = np.prod([len(v) for v in param_grid.values()])
-        logger.info(f"Hyperparameter search space: {total_combinations:,} total combinations")
+        total_combinations = 1
+        for key, values in param_grid.items():
+            total_combinations *= len(values)
+            
+        logger.info(f"Hyperparameter search space ({'LIGHT' if light_mode else 'FULL'}): {total_combinations:,} total combinations")
         
         return param_grid
     
