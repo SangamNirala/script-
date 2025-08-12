@@ -443,7 +443,7 @@
 
 ---
 
-## 🔧 Technical Specifications
+## Technical Specifications
 
 ### Computer Vision Algorithms
 
