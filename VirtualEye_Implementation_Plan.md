@@ -23,7 +23,7 @@
 
 ---
 
-### 🛠️ Technical Architecture
+### Technical Architecture
 
 #### Frontend Components
 - **React Application** with modern UI/UX design
