@@ -882,7 +882,7 @@ logger = logging.getLogger(__name__)
 
 ### Development Milestones
 
-#### Backend Milestones ✅ COMPLETED
+#### Backend Milestones - COMPLETED
 - [x] FastAPI application structure
 - [x] ML model loading and caching
 - [x] API endpoints implementation (/predict, /symptoms, /model-info)
