@@ -535,7 +535,7 @@
 ### Training Component Breakdown (3-4 hours)
 - **Data Annotation Tools:** 2 hours
 - **Model Training Pipeline:** 2 hours
-- **Total Training Component:** 4 hours ✅
+- **Total Training Component:** 4 hours
 
 ---
 
