@@ -480,7 +480,7 @@
 
 ---
 
-## 📊 Success Metrics
+## Success Metrics
 
 ### Functional Metrics
 - [ ] Video upload and processing works flawlessly
