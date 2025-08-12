@@ -630,7 +630,8 @@ class DiseaseModelTrainer:
                 tuned_model = self.perform_hyperparameter_tuning(
                     search_method=search_method,
                     n_iter=n_iter,
-                    cv_folds=cv_folds
+                    cv_folds=cv_folds,
+                    light_mode=light_mode
                 )
                 self.best_model = tuned_model
             else:
