@@ -173,7 +173,7 @@
 
 ---
 
-### **Phase 4: Training Data Management System** ⏱️ **2 hours** 🎯
+### **Phase 4: Training Data Management System** **2 hours**
 *Part 1 of Required 3-4 Hour Training Component*
 
 #### Objectives
