@@ -13,7 +13,7 @@
 
 ---
 
-### 🎯 Project Objectives
+### Project Objectives
 
 - Develop an AI-powered drowning detection system for swimming pools
 - Implement real-time video analysis for safety monitoring
