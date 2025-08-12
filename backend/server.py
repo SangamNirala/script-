@@ -22,9 +22,9 @@ load_dotenv(ROOT_DIR / '.env')
 # Model paths - adjusted to look in parent directory where model files are located
 MODEL_DIR = ROOT_DIR.parent
 MODEL_PATH = MODEL_DIR / "trained_disease_model.joblib"
-SYMPTOM_NAMES_PATH = MODEL_DIR / "trained_symptom_names.pkl"
-DISEASE_NAMES_PATH = MODEL_DIR / "trained_disease_names.pkl"
-LABEL_ENCODER_PATH = MODEL_DIR / "trained_label_encoder.pkl"
+SYMPTOM_NAMES_PATH = MODEL_DIR / "symptom_names.pkl"  # Use working file
+DISEASE_NAMES_PATH = MODEL_DIR / "disease_names.pkl"  # Use working file
+LABEL_ENCODER_PATH = MODEL_DIR / "label_encoder.pkl"  # Use working file
 MODEL_METADATA_PATH = MODEL_DIR / "trained_model_metadata.json"
 
 # Global variables for model components
