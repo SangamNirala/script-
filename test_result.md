@@ -358,7 +358,12 @@ metadata:
 
 test_plan:
   current_focus:
-    - "Disease Prediction API comprehensive testing completed"
+    - "Disease Prediction Frontend Interface - Main Component"
+    - "Symptom Selection Interface - Multi-select with Search"
+    - "Disease Prediction Results Display"
+    - "API Integration - Symptoms and Prediction Endpoints"
+    - "User Flow - End-to-End Symptom Selection to Prediction"
+    - "UI/UX Elements - Professional Medical Interface"
   stuck_tasks: []
   test_all: false
   test_priority: "high_first"
