@@ -282,6 +282,16 @@ logging.basicConfig(
 )
 logger = logging.getLogger(__name__)
 
+@app.on_event("startup")
+async def startup_event():
+    """Load the disease prediction model on startup"""
+    logger.info("Loading disease prediction model on startup...")
+    load_success = load_disease_model()
+    if load_success:
+        logger.info("Disease prediction model loaded successfully!")
+    else:
+        logger.error("Failed to load disease prediction model on startup")
+
 @app.on_event("shutdown")
 async def shutdown_db_client():
     client.close()
