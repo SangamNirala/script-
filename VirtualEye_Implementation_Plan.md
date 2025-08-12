@@ -519,7 +519,7 @@
 
 ---
 
-## 📋 Project Timeline Summary
+## Project Timeline Summary
 
 | Phase | Duration | Key Deliverables |
 |-------|----------|------------------|
