@@ -196,6 +196,9 @@ async def predict_disease(input_data: SymptomInput):
             processing_time_ms=round(processing_time, 2)
         )
         
+    except HTTPException:
+        # Re-raise HTTPExceptions (like 400 errors) without modification
+        raise
     except Exception as e:
         logger.error(f"Error in disease prediction: {str(e)}")
         raise HTTPException(status_code=500, detail=f"Prediction failed: {str(e)}")
