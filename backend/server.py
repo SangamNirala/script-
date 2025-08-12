@@ -55,6 +55,33 @@ class StatusCheck(BaseModel):
 class StatusCheckCreate(BaseModel):
     client_name: str
 
+# Disease Prediction Models
+class SymptomInput(BaseModel):
+    symptoms: List[str] = Field(..., description="List of symptom names")
+
+class PredictionResult(BaseModel):
+    disease: str
+    probability: float
+    confidence_level: str
+
+class PredictionResponse(BaseModel):
+    predictions: List[PredictionResult]
+    total_symptoms_provided: int
+    processing_time_ms: float
+
+class ModelInfo(BaseModel):
+    model_type: str
+    accuracy: float
+    f1_score: float
+    training_date: str
+    total_features: int
+    total_diseases: int
+    model_size_mb: float
+
+class SymptomsResponse(BaseModel):
+    symptoms: List[str]
+    total_count: int
+
 # Add your routes to the router instead of directly to app
 @api_router.get("/")
 async def root():
