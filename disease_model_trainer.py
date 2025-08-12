@@ -606,7 +606,8 @@ class DiseaseModelTrainer:
                                      search_method='randomized',
                                      n_iter=50,
                                      cv_folds=5,
-                                     save_model=True):
+                                     save_model=True,
+                                     light_mode=True):
         """Run the complete ML training pipeline"""
         logger.info("🚀 STARTING COMPLETE ML TRAINING PIPELINE 🚀")
         pipeline_start_time = time.time()
