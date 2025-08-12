@@ -1,4 +1,4 @@
-# 🏊‍♂️ VirtualEye - Life Guard for Swimming Pools
+# VirtualEye - Life Guard for Swimming Pools
 ## Drowning Detection System Implementation Plan
 
 ---
