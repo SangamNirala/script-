@@ -26,7 +26,7 @@ const DiseasePrediction = () => {
     }
   }, [hasAnalyzed]);
 
-  const analyzeSym0ptoms = async () => {
+  const analyzeSymptoms = async () => {
     if (selectedSymptoms.length === 0) {
       setError('Please select at least one symptom before analyzing');
       return;
